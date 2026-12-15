@@ -156,7 +156,7 @@ streamlit run app.py
 
 3. Buka `http://localhost:8501`. Menu **Prediksi siswa** berisi form dengan 28 isian yang sama persis dengan fitur model; klik **Prediksi** untuk melihat peluang dropout, kategori risiko, dan saran tindak lanjut. Menu **Prediksi massal (CSV)** menerima berkas berisi banyak siswa, dan menu **Dashboard** menampilkan versi ringkas monitoring di Streamlit.
 
-**Prototype online (Streamlit Community Cloud):** <https://GANTI-DENGAN-LINK-STREAMLIT-ANDA.streamlit.app>
+**Prototype online (Streamlit Community Cloud):** <https://dasboardjayajaya.streamlit.app/>
 
 ## Conclusion
 
