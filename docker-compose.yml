@@ -1,0 +1,27 @@
+# Menjalankan Postgres (tempat data) + Metabase (dashboard) sekaligus.
+# Jalankan:  docker compose up -d
+services:
+  postgres:
+    image: postgres:16
+    container_name: jayajaya_postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: jayajaya
+    ports:
+      - "5433:5432"        # dari laptop: localhost:5433 (5433 dipakai agar tidak bentrok dengan Postgres lokal)
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  metabase:
+    image: metabase/metabase:v0.46.4   # versi dikunci agar berkas metabase.db.mv.db konsisten
+    container_name: metabase   # nama ini dipakai pada perintah "docker cp" di bawah
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+    # Database internal Metabase memakai H2 default di /metabase.db
+    # sehingga berkas metabase.db.mv.db dapat diekspor untuk submission.
+
+volumes:
+  pgdata:

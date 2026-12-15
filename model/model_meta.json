@@ -1,0 +1,220 @@
+{
+  "chosen_model": "Logistic Regression",
+  "model_features": [
+    "Course",
+    "Marital_status",
+    "Application_mode",
+    "Application_order",
+    "Previous_qualification",
+    "Previous_qualification_grade",
+    "Admission_grade",
+    "Daytime_evening_attendance",
+    "Displaced",
+    "Educational_special_needs",
+    "Debtor",
+    "Tuition_fees_up_to_date",
+    "Gender",
+    "Scholarship_holder",
+    "Age_at_enrollment",
+    "International",
+    "Curricular_units_1st_sem_credited",
+    "Curricular_units_1st_sem_enrolled",
+    "Curricular_units_1st_sem_evaluations",
+    "Curricular_units_1st_sem_approved",
+    "Curricular_units_1st_sem_grade",
+    "Curricular_units_1st_sem_without_evaluations",
+    "Curricular_units_2nd_sem_credited",
+    "Curricular_units_2nd_sem_enrolled",
+    "Curricular_units_2nd_sem_evaluations",
+    "Curricular_units_2nd_sem_approved",
+    "Curricular_units_2nd_sem_grade",
+    "Curricular_units_2nd_sem_without_evaluations"
+  ],
+  "categorical": [
+    "Course",
+    "Marital_status",
+    "Application_mode",
+    "Previous_qualification"
+  ],
+  "binary": [
+    "Daytime_evening_attendance",
+    "Displaced",
+    "Educational_special_needs",
+    "Debtor",
+    "Tuition_fees_up_to_date",
+    "Gender",
+    "Scholarship_holder",
+    "International"
+  ],
+  "numeric": [
+    "Application_order",
+    "Previous_qualification_grade",
+    "Admission_grade",
+    "Age_at_enrollment",
+    "Curricular_units_1st_sem_credited",
+    "Curricular_units_1st_sem_enrolled",
+    "Curricular_units_1st_sem_evaluations",
+    "Curricular_units_1st_sem_approved",
+    "Curricular_units_1st_sem_grade",
+    "Curricular_units_1st_sem_without_evaluations",
+    "Curricular_units_2nd_sem_credited",
+    "Curricular_units_2nd_sem_enrolled",
+    "Curricular_units_2nd_sem_evaluations",
+    "Curricular_units_2nd_sem_approved",
+    "Curricular_units_2nd_sem_grade",
+    "Curricular_units_2nd_sem_without_evaluations"
+  ],
+  "threshold_flag": 0.25,
+  "threshold_high": 0.45,
+  "cv_table": [
+    {
+      "model": "Logistic Regression",
+      "cv_PR_AUC": 0.9447763389318103,
+      "cv_ROC_AUC": 0.9467265689854807,
+      "cv_recall": 0.8566581652368808,
+      "cv_F1": 0.8696011443244858,
+      "train_PR_AUC": 0.9522542397014172,
+      "best_params": "{'C': 0.1}"
+    },
+    {
+      "model": "Hist Gradient Boosting",
+      "cv_PR_AUC": 0.9445783613027826,
+      "cv_ROC_AUC": 0.9464879610440757,
+      "cv_recall": 0.8425844346549193,
+      "cv_F1": 0.8660482630981287,
+      "train_PR_AUC": 0.972229045675839,
+      "best_params": "{'learning_rate': 0.05, 'max_depth': 3, 'max_iter': 200}"
+    },
+    {
+      "model": "Dummy (prior)",
+      "cv_PR_AUC": 0.39152887411715825,
+      "cv_ROC_AUC": 0.5,
+      "cv_recall": null,
+      "cv_F1": null,
+      "train_PR_AUC": null,
+      "best_params": "-"
+    }
+  ],
+  "n_train": 2904,
+  "n_test": 726,
+  "n_test_dropout": 284,
+  "test": {
+    "roc_auc": 0.9742527563571474,
+    "pr_auc": 0.9725463917516936,
+    "pr_auc_baseline": 0.39118457300275483,
+    "flag": {
+      "ambang": 0.25,
+      "precision": 0.7131782945736435,
+      "recall": 0.971830985915493,
+      "F1": 0.8226527570789866,
+      "ditandai_%": 53.30578512396694
+    },
+    "high": {
+      "ambang": 0.45,
+      "precision": 0.8481012658227848,
+      "recall": 0.9436619718309859,
+      "F1": 0.8933333333333333,
+      "ditandai_%": 43.52617079889807
+    },
+    "default05": {
+      "ambang": 0.5,
+      "precision": 0.8745874587458746,
+      "recall": 0.9330985915492958,
+      "F1": 0.9028960817717206,
+      "ditandai_%": 41.735537190082646
+    },
+    "confusion": {
+      "tp": 276,
+      "fn": 8,
+      "fp": 111,
+      "tn": 331
+    }
+  },
+  "train_vs_test": {
+    "Latih (in-sample)": {
+      "ROC-AUC": 0.9536210373011712,
+      "PR-AUC": 0.9518253851105165,
+      "Recall": 0.9357959542656112,
+      "Precision": 0.7540751240255138
+    },
+    "Validasi silang (out-of-fold)": {
+      "ROC-AUC": 0.9466914939631543,
+      "PR-AUC": 0.9447558766878505,
+      "Recall": 0.9296394019349165,
+      "Precision": 0.7433192686357243
+    },
+    "Uji": {
+      "ROC-AUC": 0.9742527563571474,
+      "PR-AUC": 0.9725463917516936,
+      "Recall": 0.971830985915493,
+      "Precision": 0.7131782945736435
+    }
+  },
+  "tier_test": [
+    {
+      "tier": "Rendah",
+      "jumlah_siswa": 339,
+      "dropout_aktual_pct": 2.4
+    },
+    {
+      "tier": "Sedang",
+      "jumlah_siswa": 71,
+      "dropout_aktual_pct": 11.3
+    },
+    {
+      "tier": "Tinggi",
+      "jumlah_siswa": 316,
+      "dropout_aktual_pct": 84.8
+    }
+  ],
+  "top_features": [
+    "Curricular_units_2nd_sem_approved",
+    "Curricular_units_1st_sem_approved",
+    "Curricular_units_2nd_sem_enrolled",
+    "Tuition_fees_up_to_date",
+    "Curricular_units_1st_sem_enrolled",
+    "Course",
+    "Curricular_units_1st_sem_credited",
+    "Curricular_units_2nd_sem_evaluations",
+    "Curricular_units_2nd_sem_grade",
+    "Debtor"
+  ],
+  "defaults": {
+    "Course": 9500,
+    "Marital_status": 1,
+    "Application_mode": 1,
+    "Application_order": 1.0,
+    "Previous_qualification": 1,
+    "Previous_qualification_grade": 133.1,
+    "Admission_grade": 126.5,
+    "Daytime_evening_attendance": 1,
+    "Displaced": 1,
+    "Educational_special_needs": 0,
+    "Debtor": 0,
+    "Tuition_fees_up_to_date": 1,
+    "Gender": 0,
+    "Scholarship_holder": 0,
+    "Age_at_enrollment": 20.0,
+    "International": 0,
+    "Curricular_units_1st_sem_credited": 0.0,
+    "Curricular_units_1st_sem_enrolled": 6.0,
+    "Curricular_units_1st_sem_evaluations": 8.0,
+    "Curricular_units_1st_sem_approved": 5.0,
+    "Curricular_units_1st_sem_grade": 12.34142857142857,
+    "Curricular_units_1st_sem_without_evaluations": 0.0,
+    "Curricular_units_2nd_sem_credited": 0.0,
+    "Curricular_units_2nd_sem_enrolled": 6.0,
+    "Curricular_units_2nd_sem_evaluations": 8.0,
+    "Curricular_units_2nd_sem_approved": 5.0,
+    "Curricular_units_2nd_sem_grade": 12.333333333333334,
+    "Curricular_units_2nd_sem_without_evaluations": 0.0
+  },
+  "enrolled": {
+    "n": 794,
+    "tiers": {
+      "Tinggi": 472,
+      "Sedang": 165,
+      "Rendah": 157
+    }
+  }
+}
